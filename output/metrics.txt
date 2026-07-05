@@ -1,0 +1,9 @@
+parsed 405 ATT samples, 405 BARO samples, 202 GPS samples
+
+=== Flight Metrics ===
+flight_duration_s: 40.4
+max_altitude_m: 1.88
+min_altitude_m: -1.18
+altitude_hold_std_dev_m: 0.75
+
+saved plot to output/full_flight_plot.png
