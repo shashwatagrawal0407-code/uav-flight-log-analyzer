@@ -1,11 +1,9 @@
 # UAV Flight Log Analyzer
 
-Project 4 (Days 12-13) - parses a real ArduPilot flight log and pulls out
-attitude/altitude data, plots it, and computes a few basic stats.
+Project 4
+parses a real ArduPilot flight log and pulls out attitude/altitude data, plots it, and computes a few basic stats.
 
-I used `pymavlink` to read the `.bin` log directly (this is the same
-library the actual ArduPilot devs use for log analysis, way easier than
-trying to parse the binary format yourself). Log is a real flight from
+I used `pymavlink` to read the `.bin` log directly. Log is a real flight from
 one of our test builds, not a downloaded sample - included in this repo
 under `logs/`.
 
@@ -20,7 +18,7 @@ under `logs/`.
 ## What's in here
 
 ```
-├── analyze_flight_log.py      main script, does the parsing + basic plots + metrics
+├── analyze_flight_log.py      main script
 ├── crash_investigation.py     extra script, digs into why this flight crashed
 ├── logs/
 │   └── 00000008.BIN           the actual log file
@@ -57,12 +55,7 @@ Yeah I know these numbers look small, that's because this flight was
 really short and ended in a crash, not because the script is wrong. Full
 metrics output is in `output/metrics.txt`.
 
-## Why this log actually crashed (bonus investigation)
-
-So this wasn't just a random log I grabbed to satisfy the assignment,
-it's from an actual crash we had, and honestly the same issue has now
-happened on 3 different builds so I wanted to actually figure out what's
-going on instead of just guessing.
+## Why this log actually crashed
 
 Timeline from the log:
 1. Flying fine in STABILIZE
@@ -97,9 +90,7 @@ What I think is actually going on:
   more than STABILIZE does) and not in STABILIZE where we've never had
   this happen
 
-Since this has happened 3 times now on different aircraft, my best guess
-is it's this compass/interference thing rather than something specific
-to one drone. Next things to actually try:
+. Next things to actually try:
 
 - turn ARMING_CHECK back on so a bad compass gets caught before takeoff
   instead of mid-flight
